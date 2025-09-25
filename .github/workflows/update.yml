@@ -13,10 +13,10 @@ jobs:
       - name: Set date
         run: echo "TODAY=$(date -u +'%Y-%m-%d')" >> $GITHUB_ENV
 
-      - name: Append today's date to update.txt
+      - name: Write today's date to update.txt
         run: |
           mkdir -p logs
-          echo "${{ env.TODAY }}" >> logs/update.txt
+          echo "${{ env.TODAY }}" > logs/update.txt
 
       - name: Commit and push
         uses: EndBug/add-and-commit@v9
